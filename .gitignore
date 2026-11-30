@@ -1,0 +1,12 @@
+# Local secrets and environment files
+.env
+.env.*
+!.env.example
+
+# Dependencies and local runtime data
+**/node_modules/
+backend/data/messages.json
+
+# Temporary files
+*.tmp
+*.log

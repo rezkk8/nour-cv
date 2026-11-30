@@ -1,0 +1,15 @@
+[
+  {
+    "id": "hyper-store",
+    "title": "Hyper Store",
+    "role": "Full-Stack Developer",
+    "description": "An online phone and accessories store with product search, category filters, cart, product comparison, repair requests and order tracking.",
+    "image": "images/hyper-store-product.jpg",
+    "technologies": ["HTML", "CSS", "JavaScript", "Node.js", "MongoDB Atlas"],
+    "links": [
+      { "label": "Visit live store", "url": "https://hyper-store.rezkn30.workers.dev/" },
+      { "label": "GitHub profile", "url": "https://github.com/rezkk8" }
+    ],
+    "createdAt": "2026-11-30T00:00:00.000Z"
+  }
+]

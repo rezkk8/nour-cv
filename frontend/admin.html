@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>Portfolio Admin — Nour M Rezk</title>
+  <link rel="stylesheet" href="css/admin.css">
+</head>
+<body>
+  <header class="admin-header">
+    <a class="admin-brand" href="/">NMR<span>.</span></a>
+    <span class="admin-label">PORTFOLIO CONTROL</span>
+    <a class="view-site" href="/" target="_blank" rel="noopener noreferrer">View website ↗</a>
+  </header>
+  <main class="admin-main">
+    <section class="login-card" id="loginView" aria-labelledby="loginTitle">
+      <p class="eyebrow">PRIVATE AREA</p>
+      <h1 id="loginTitle">Manage your portfolio</h1>
+      <p class="intro">Sign in to add, update, or remove projects and their links.</p>
+      <form id="loginForm">
+        <label for="adminPassword">Admin password</label>
+        <input id="adminPassword" name="password" type="password" autocomplete="current-password" required>
+        <button class="primary-button" type="submit">Sign in</button>
+        <p class="notice" id="loginNotice" role="status"></p>
+      </form>
+      <p class="setup-hint">The password is set in the server environment as <code>ADMIN_PASSWORD</code>.</p>
+    </section>
+
+    <section id="dashboardView" hidden>
+      <div class="page-title-row">
+        <div><p class="eyebrow">YOUR CONTENT</p><h1>Projects</h1><p class="intro">Changes are published to the Projects section after you save.</p></div>
+        <button class="quiet-button" id="logoutButton" type="button">Sign out</button>
+      </div>
+      <p class="notice page-notice" id="pageNotice" role="status"></p>
+      <div class="admin-layout">
+        <section class="panel project-editor" aria-labelledby="editorTitle">
+          <div class="panel-heading"><div><p class="eyebrow">PROJECT DETAILS</p><h2 id="editorTitle">Add a project</h2></div><button class="text-button" id="clearFormButton" type="button">Clear</button></div>
+          <form id="projectForm">
+            <input id="projectId" name="id" type="hidden">
+            <label for="projectTitle">Project name <span>*</span></label>
+            <input id="projectTitle" name="title" maxlength="120" required placeholder="e.g. Hyper Store">
+            <label for="projectRole">Your role</label>
+            <input id="projectRole" name="role" maxlength="120" placeholder="e.g. Full-Stack Developer">
+            <label for="projectDescription">Description <span>*</span></label>
+            <textarea id="projectDescription" name="description" maxlength="2000" rows="4" required placeholder="What does the project do? What did you build?"></textarea>
+            <label for="projectTechnologies">Technologies</label>
+            <input id="projectTechnologies" name="technologies" placeholder="HTML, CSS, JavaScript">
+            <label for="projectImage">Preview image path or URL</label>
+            <input id="projectImage" name="image" maxlength="500" placeholder="images/project-preview.jpg">
+            <label for="projectLinks">Project links <span class="label-help">one per line: Label | https://...</span></label>
+            <textarea id="projectLinks" name="links" rows="4" placeholder="Live demo | https://example.com&#10;Source code | https://github.com/you/project"></textarea>
+            <div class="form-actions"><button class="primary-button" id="saveProjectButton" type="submit">Add project</button><button class="quiet-button" id="cancelEditButton" type="button" hidden>Cancel edit</button></div>
+            <p class="notice" id="formNotice" role="status"></p>
+          </form>
+        </section>
+        <section class="panel project-list-panel" aria-labelledby="listTitle">
+          <div class="panel-heading"><div><p class="eyebrow">PUBLISHED WORK</p><h2 id="listTitle">Your projects</h2></div><span class="count-badge" id="projectCount">0</span></div>
+          <div class="project-list" id="projectList" aria-live="polite"></div>
+        </section>
+      </div>
+    </section>
+  </main>
+  <script src="js/admin.js"></script>
+</body>
+</html>
