@@ -5,8 +5,10 @@
 
 # Dependencies and local runtime data
 **/node_modules/
+.npm-cache/
 backend/data/messages.json
 
 # Temporary files
 *.tmp
 *.log
+
