@@ -1,0 +1,24 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "nour-cv",
+  "main": "cloudflare/worker.js",
+  "compatibility_date": "2026-11-30",
+  "assets": {
+    "directory": "./frontend",
+    "binding": "ASSETS",
+    "run_worker_first": ["/api/*", "/admin"]
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "nour-cv",
+      "database_id": "CREATE_D1_DATABASE_BEFORE_DEPLOY"
+    }
+  ],
+  "observability": {
+    "enabled": true,
+    "logs": { "enabled": true, "head_sampling_rate": 1 },
+    "traces": { "enabled": true, "head_sampling_rate": 0.01 }
+  }
+}
+
