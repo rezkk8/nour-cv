@@ -1,0 +1,13 @@
+{
+  "name": "nour-cv-deploy",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "deploy": "wrangler deploy",
+    "migrate:remote": "wrangler d1 migrations apply nour-cv --remote"
+  },
+  "devDependencies": {
+    "wrangler": "latest"
+  }
+}
+
