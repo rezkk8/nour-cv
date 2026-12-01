@@ -33,6 +33,10 @@
         <button class="quiet-button" id="logoutButton" type="button">Sign out</button>
       </div>
       <p class="notice page-notice" id="pageNotice" role="status"></p>
+      <section class="panel inbox-panel" aria-labelledby="messagesTitle">
+        <div class="panel-heading"><div><p class="eyebrow">CONTACT</p><h2 id="messagesTitle">Inbox</h2></div><div class="inbox-tools"><span class="count-badge" id="messageCount">0</span><button class="quiet-button" id="refreshMessagesButton" type="button">Refresh</button></div></div>
+        <div class="message-list" id="messageList" aria-live="polite"></div>
+      </section>
       <div class="admin-layout">
         <section class="panel project-editor" aria-labelledby="editorTitle">
           <div class="panel-heading"><div><p class="eyebrow">PROJECT DETAILS</p><h2 id="editorTitle">Add a project</h2></div><button class="text-button" id="clearFormButton" type="button">Clear</button></div>
@@ -64,3 +68,4 @@
   <script src="js/admin.js"></script>
 </body>
 </html>
+
