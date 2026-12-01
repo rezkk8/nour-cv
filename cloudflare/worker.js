@@ -46,6 +46,11 @@ async function allProjects(db) {
   return (rows.results || []).map(rowToProject);
 }
 
+async function allMessages(db) {
+  const rows = await db.prepare('SELECT id,name,email,message,created_at FROM contact_messages ORDER BY created_at DESC LIMIT 200').all();
+  return rows.results || [];
+}
+
 async function saveProject(db, project) {
   await db.prepare(`INSERT INTO projects (id,title,role,description,image,technologies_json,links_json,created_at,updated_at)
     VALUES (?,?,?,?,?,?,?,?,?) ON CONFLICT(id) DO UPDATE SET title=excluded.title,role=excluded.role,description=excluded.description,image=excluded.image,technologies_json=excluded.technologies_json,links_json=excluded.links_json,updated_at=excluded.updated_at`)
@@ -110,6 +115,16 @@ async function api(request, env, url) {
     return json({ ok: true }, 200, { 'Set-Cookie': `${SESSION_COOKIE}=; Path=/; HttpOnly; Secure; SameSite=Strict; Max-Age=0` });
   }
 
+  if (pathname.startsWith('/api/admin/messages')) {
+    if (!(await requireAdmin(request, env))) return json({ error: 'Please sign in to manage your portfolio.' }, 401);
+    if (pathname === '/api/admin/messages' && request.method === 'GET') return json(await allMessages(env.DB));
+    const match = pathname.match(/^\/api\/admin\/messages\/([A-Za-z0-9_-]+)$/);
+    if (match && request.method === 'DELETE') {
+      const result = await env.DB.prepare('DELETE FROM contact_messages WHERE id=?').bind(match[1]).run();
+      return result.meta?.changes ? json({ ok: true }) : json({ error: 'Message not found.' }, 404);
+    }
+  }
+
   if (pathname.startsWith('/api/admin/projects')) {
     if (!(await requireAdmin(request, env))) return json({ error: 'Please sign in to manage your portfolio.' }, 401);
     if (pathname === '/api/admin/projects' && request.method === 'GET') return json(await allProjects(env.DB));
@@ -152,4 +167,5 @@ export default {
     return env.ASSETS.fetch(request);
   }
 };
+
 
